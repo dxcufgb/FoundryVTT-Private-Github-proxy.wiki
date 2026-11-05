@@ -16,7 +16,7 @@ The installed `module.json` still points at GitHub (installed before this versio
 The repo has no published (non-draft, non-prerelease) release, the release lacks the assets, or the token has no access to that repo.
 
 **`502`.**
-GitHub rejected the request; the log line shows the module id and status (`401` expired/invalid token). **Test setup** on the admin page shows which part fails; replace an expired token there with **Save token**.
+GitHub rejected the request; the log line shows the module id and status (`401` expired/invalid token). **Test setup** on the admin page shows which part fails; replace an expired token there with **Add new token**.
 
 **`/_admin/` answers `404`.**
 The page has no password yet (`--set-admin-password`).
