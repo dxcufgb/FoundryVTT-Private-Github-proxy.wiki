@@ -18,7 +18,7 @@ Foundry ──download URL──▶ proxy ◀── pre-signed GitHub URL (no to
 | `GET /_admin/certificate.crt` on `ADMIN_PORT` | the port's self-signed certificate (never the key), to [trust it](Trusting-the-Certificate); `404` for a certificate from a real CA, on plain HTTP and on the proxy's own port |
 | `POST`/`PUT`/`DELETE` outside `/_admin/` | `405` (the proxy routes are `GET`/`HEAD` only) |
 | anything else / unknown module / missing asset or release | `404` |
-| GitHub error | `502` (log shows module id and GitHub status, never the token) |
+| GitHub error, or a GitHub download redirect that is not `https://` | `502` (log shows module id and GitHub status, never the token) |
 
 Rewritten links always use `PUBLIC_BASE_URL`, never the request's `Host` header. A `404` for a release can also mean the token cannot see that repo (GitHub hides private repos with 404), so check the token's repository access first.
 
