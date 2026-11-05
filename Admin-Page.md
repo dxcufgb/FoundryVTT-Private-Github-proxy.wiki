@@ -14,7 +14,7 @@ On the machine itself the page is at `http://localhost:8787/_admin/` (the proxy'
 
 The main page lists the modules. The **cogwheel** next to **Log out** opens a menu with **Modules** and the settings pages (**GitHub token**, **Notifications**, **Admin password**), the current page highlighted; each has its own address (`/_admin/#/`, `#/token`, `#/notifications`, `#/password`), so the browser's back button and bookmarks work.
 
-The top bar stays in view while the page scrolls; once logged in, the login page's picture sits in it as an icon in the top left corner (a link to the modules).
+The top bar stays in view while the page scrolls; the logo sits in its top left corner on every page, the login page included (once logged in, a link to the modules). Its d20 is the browser tab's icon.
 
 The footer at the bottom of every page, the login page included, says "Built by Dxcufgb 2026"; once logged in it also shows the installed version, whether a newer release exists, and **Check for update**, which offers to update the proxy when there is a newer release.
 
