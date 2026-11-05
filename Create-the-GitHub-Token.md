@@ -17,7 +17,7 @@ A `404` for a release can also mean the token cannot see that repo (GitHub hides
 
 Before the expiry, generate a new token the same way (or use *Regenerate token* on the existing one).
 
-- **On the admin page**: paste it on the [Admin Page](Admin-Page) under **GitHub token** and press **Save token**: the proxy checks it with GitHub, saves it to `env` and uses it at once (**Test setup** first shows what the new token can read).
+- **On the admin page**: on the [Admin Page](Admin-Page) under **GitHub token**, click **Add new token**, paste it and press **Add** (with no token set yet, paste it into the field on the page and press **Save token**): the proxy checks it with GitHub, saves it to `env` and uses it at once. **Test setup** then shows what the new token can read.
 - **Without the admin page**: `sudo nano /etc/foundry-release-proxy/env`, replace `GITHUB_TOKEN`, and `sudo systemctl restart foundry-release-proxy`.
 
 Delete the old token on GitHub afterwards. The [daily check](Notifications-and-Daily-Check) e-mails you two weeks before the token expires and again if it lapses.
