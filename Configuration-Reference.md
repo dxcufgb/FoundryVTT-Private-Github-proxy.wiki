@@ -44,7 +44,9 @@ Tokens and passwords are never taken as command-line arguments. The installers r
 | --- | --- |
 | `FOUNDRY_PROXY_GITHUB_TOKEN` | the proxy's token; with `--yes`, a first install needs it ([Linux](Install-on-Linux), [Windows](Install-on-Windows)) |
 | `FOUNDRY_PROXY_ADMIN_PASSWORD` | the admin page password for non-interactive installs ([Admin Page](Admin-Page)) |
-| `FOUNDRY_PROXY_ADMIN_PORT` | a different admin port, e.g. `FOUNDRY_PROXY_ADMIN_PORT=10443` ([Admin Page in Your Browser](Admin-Page-in-Your-Browser)) |
+| `FOUNDRY_PROXY_ADMIN_WEB` | `yes` (or `1`, `true`) = a first install serves the admin page to other computers, like `--admin-web` / `-AdminWeb` ([Admin Page in Your Browser](Admin-Page-in-Your-Browser)) |
+| `FOUNDRY_PROXY_ADMIN_PORT` | a different admin port, e.g. `FOUNDRY_PROXY_ADMIN_PORT=10443` (default 8788; [Admin Page in Your Browser](Admin-Page-in-Your-Browser)) |
+| `FOUNDRY_PROXY_ADMIN_PUBLIC_URL` | the admin page's public address, written to `env` as `ADMIN_PUBLIC_URL`, e.g. `https://proxy.example.com:8788` |
 | `UPDATER_GITHUB_TOKEN`, `INSTALL_GITHUB_TOKEN` | the updater's optional token ([Automatic Updates](Automatic-Updates#token-for-the-updater-optional)) |
 | `FOUNDRY_PROXY_NOTIFY_EMAILS`, `FOUNDRY_PROXY_SMTP_HOST`, `FOUNDRY_PROXY_SMTP_PORT`, `FOUNDRY_PROXY_SMTP_SECURITY`, `FOUNDRY_PROXY_SMTP_USER`, `FOUNDRY_PROXY_SMTP_PASSWORD`, `FOUNDRY_PROXY_SMTP_FROM` | the notification settings ([Notifications and Daily Check](Notifications-and-Daily-Check)) |
 
