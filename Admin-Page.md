@@ -28,12 +28,12 @@ Chrome (and Edge) save and fill passwords only on pages whose certificate they t
 
 ### Modules (main page)
 
-Lists every module with its repository, release asset names and the link for Foundry. **Add module** above the list; each module's **⋯** menu holds:
+Lists every module with its type, repository, release asset names and the link for Foundry. **Add module** above the list; its **Type** is *Module* or *World* (a [backed-up world](Install-a-Module-in-Foundry#backed-up-worlds): `world.json` and `world.zip`, link `/<id>/world.json`; proxy versions newer than 1.7.5). Each module's **⋯** menu holds:
 
 - **Edit** (the id can be renamed: its link changes),
 - **Delete**,
 - **Check release** (shows the latest release tag, or why there is none: no release, or the token cannot see the repository),
-- **Copy link** (the manifest URL to paste into Foundry's *Install Module*).
+- **Copy link** (the manifest URL to paste into Foundry's *Install Module*, or *Install World* for a world).
 
 Changes are checked with the same rules as `config.json`, written to it and used at once, without a restart. Remember to add a new repository to the token's repository access as well (see [Adding Another Private Module](Adding-Another-Private-Module)).
 

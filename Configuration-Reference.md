@@ -10,7 +10,22 @@
 }
 ```
 
-Optional per-module overrides: `"manifestAsset"` (default `module.json`) and `"zipAsset"` (default `module.zip`).
+Optional per-entry settings:
+
+| Key | What it does |
+| --- | --- |
+| `"type"` | `"module"` (default) or `"world"`: a [backed-up world](Install-a-Module-in-Foundry#backed-up-worlds), served as `world.json` and `world.zip` instead of `module.json` and `module.zip` (proxy versions newer than 1.7.5) |
+| `"manifestAsset"` | the release asset with the manifest; default `module.json` (`world.json` for a world) |
+| `"zipAsset"` | the release asset with the zip; default `module.zip` (`world.zip` for a world) |
+
+```json
+{
+  "transformations": { "repo": "dxcufgb/FoundryVTT-ghpg-Transformations" },
+  "my-campaign": { "repo": "owner/my-campaign-backup", "type": "world" }
+}
+```
+
+Any other `"type"` (or any unknown key) makes the proxy refuse to start: `module "<id>" has an invalid "type" ("module" or "world")`.
 
 The file is validated at startup; a malformed one makes the proxy refuse to start with a clear message. Changes made on the [administration page](Admin-Page) take effect at once (and are written back to the file); after editing the file by hand, restart the service. An empty `{}` is only accepted while the administration page is on.
 

@@ -21,6 +21,22 @@ Foundry checks for updates with the `manifest` URL of the **installed** `module.
   `module.json` already points at the proxy, nothing is patched either.
 - `PATCH_ZIPS=off` in `env` turns this off: zips are plain redirects again.
 
+## Backed-up worlds
+
+The proxy also serves worlds backed up to a private repository (proxy versions newer than 1.7.5). The repository's
+releases carry `world.json` and `world.zip` instead of `module.json` and `module.zip`.
+
+1. Add the repository with `"type": "world"`: on the [Admin Page](Admin-Page) (**Add module**, **Type**: *World*) or in
+   `config.json`, e.g. `"my-campaign": { "repo": "owner/my-campaign-backup", "type": "world" }`. Use the world's id
+   from its `world.json`. Give the token access to the repository as for a module.
+2. In Foundry: **Setup → Game Worlds → Install World**, paste the **Manifest URL**
+   `http://localhost:8787/<world-id>/world.json`, then **Install**.
+
+Everything above applies with `world.json` in place of `module.json`: the manifest's `manifest` and `download` point
+at the proxy (`/<world-id>/world.json`, `/<world-id>/<tag>/world.zip`), and the `world.json` inside the zip is patched
+the same way, so updates come back through the proxy. A world answers only to `world.json`/`world.zip`, a module only to
+`module.json`/`module.zip`.
+
 ## Modules installed before this version
 
 Modules installed **before** this version still have the GitHub URL in their installed `module.json`, so Foundry cannot see their next update. Fix each once:
